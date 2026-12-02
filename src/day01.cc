@@ -27,7 +27,9 @@ int64_t Part1([[maybe_unused]] const std::vector<std::string>& lines) {
 
 int64_t Part2([[maybe_unused]] const std::vector<std::string>& lines) {
   // This is simple. The default comparator for the partial_sort above is just
-  // ranges::less so all I need to do is remove std::greater{}.
+  // ranges::less so all I need to do is remove std::greater{}. I could probably
+  // try and work out a smarter way to do this and the above but I'm tired so
+  // I'm going to bed LOL.
 
   std::unordered_map<int64_t, int64_t> counts;
   for (const std::string& line : lines) ++counts[std::stoll(line)];
