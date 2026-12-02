@@ -16,5 +16,6 @@ foreach(source ${SOURCES})
   add_executable(${name} ${source})
   target_include_directories(${name} PRIVATE src)
   target_compile_definitions(
-    ${name} PRIVATE INPUT_PATH="${CMAKE_SOURCE_DIR}/inputs/${name}.txt")
+    ${name} PRIVATE INPUT_PATH="${CMAKE_SOURCE_DIR}/inputs/${name}.txt"
+  )
 endforeach()
