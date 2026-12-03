@@ -8,17 +8,12 @@
 namespace {
 
 int64_t Part1([[maybe_unused]] const std::vector<std::string>& lines) {
-  // I'm thinking that I should just iterate through and create an unordered
-  // map of counts and then just perform a partial sort. There's pry a fancier
-  // way to do this almost like a sliding window but this will do.
-
   std::unordered_map<int64_t, int64_t> counts;
   for (const std::string& line : lines) ++counts[std::stoll(line)];
 
   std::vector<std::pair<int64_t, int64_t>> entries(counts.begin(),
                                                    counts.end());
 
-  // https://en.cppreference.com/cpp/algorithm/ranges/partial_sort
   std::ranges::partial_sort(entries, entries.begin() + 3, std::greater{},
                             &std::pair<int64_t, int64_t>::second);
 
@@ -26,17 +21,12 @@ int64_t Part1([[maybe_unused]] const std::vector<std::string>& lines) {
 }
 
 int64_t Part2([[maybe_unused]] const std::vector<std::string>& lines) {
-  // The default comparator for the partial_sort above is just ranges::less so
-  // all I need to do is remove std::greater{}. I could probably make a helper
-  // function if I wanted to but this is fine.
-
   std::unordered_map<int64_t, int64_t> counts;
   for (const std::string& line : lines) ++counts[std::stoll(line)];
 
   std::vector<std::pair<int64_t, int64_t>> entries(counts.begin(),
                                                    counts.end());
 
-  // https://en.cppreference.com/cpp/algorithm/ranges/partial_sort
   std::ranges::partial_sort(entries, entries.begin() + 3, {},
                             &std::pair<int64_t, int64_t>::second);
 
