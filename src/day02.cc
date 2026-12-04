@@ -7,12 +7,51 @@
 
 namespace {
 
+constexpr std::string_view kColors = "roygbv";
+constexpr int64_t kCount = kColors.size();
+
 int64_t Part1([[maybe_unused]] const std::vector<std::string>& lines) {
-  return 0;
+  int64_t current = 0;
+  int64_t total = 0;
+
+  for (const std::string& line : lines) {
+    for (const char c : line) {
+      const auto next = static_cast<int64_t>(kColors.find(c));
+      total += (next - current + kCount - 1) % kCount + 1;
+      current = next;
+    }
+  }
+
+  return total;
 }
 
 int64_t Part2([[maybe_unused]] const std::vector<std::string>& lines) {
-  return 0;
+  std::array<int64_t, kCount> remaining{};
+  int64_t instructions = 0;
+
+  for (const std::string& line : lines) {
+    for (const char c : line) {
+      ++remaining[kColors.find(c)];
+      ++instructions;
+    }
+  }
+
+  int64_t current = 0;
+  int64_t total = 0;
+
+  for (int64_t i = 0; i < instructions; ++i) {
+    for (int64_t distance = kCount; distance > 0; --distance) {
+      const int64_t next = (current + distance) % kCount;
+      if (remaining[next] > 0) {
+        --remaining[next];
+        total += distance;
+        current = next;
+        break;
+      }
+    }
+  }
+
+  return total;
 }
 
 }  // namespace
